@@ -10,8 +10,10 @@ knows three things:
 For most tasks it writes a short message, the way you would brief a capable
 coworker. For long, risky or regulated work (production, deleting data, legal
 or financial research) it writes a full brief with done criteria, things to
-avoid, stop points and the report shape. If your draft is already good, it
-returns it almost unchanged.
+avoid, stop points and the report shape. A full brief says each point once,
+points to project files instead of copying their rules or lists, and stays
+under about 450 words plus paths. If your draft is already good, it returns it
+almost unchanged.
 
 It asks at most one question for a short message and up to four for a full
 brief, and checks the project files the prompt will point to. It removes lines
