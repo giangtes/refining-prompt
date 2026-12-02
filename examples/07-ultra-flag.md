@@ -28,5 +28,5 @@ Ask me only if the outline leaves out the schedule or the price.
 **What changed:** `--ultra` became the effort sentence; the flag itself is not
 in the prompt. The skill still wrote a short coworker message, since one deck
 needs no headings. "maybe some photos" stayed a suggestion. In the notes after
-the prompt, the skill told the user to switch to Opus 5.5 Extra (or high effort
-in Claude Code) before pasting, and to attach the outline and photos.
+the prompt, the skill told the user to raise the model's effort or reasoning
+setting before pasting, and to attach the outline and photos.

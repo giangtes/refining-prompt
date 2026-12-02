@@ -89,7 +89,8 @@ Changes made:
 - "có thể thêm biểu đồ tương tác" stays a suggestion, not a requirement.
 - "đẹp như infographic báo" became a reference to aim at; confirm New York Times is the
   style you meant.
-- Before pasting, set the model to Opus 5.5 Extra (or high effort in Claude Code).
+- Before pasting, raise the model's effort/reasoning setting to its highest tier in
+  your tool (for example, High/Extra effort).
 
 ## Example 3: a draft that is already good
 

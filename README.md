@@ -34,6 +34,7 @@ Then copy the skill folder to where your tool looks for skills:
 |---|---|
 | Claude Code (all projects) | `cp -r refining-prompt/skills/refining-prompt ~/.claude/skills/` |
 | Claude Code (one project) | `cp -r refining-prompt/skills/refining-prompt <project>/.claude/skills/` |
+| Antigravity | `ln -s ~/.claude/skills/refining-prompt ~/.gemini/config/skills/refining-prompt` (or copy the folder there) |
 | Codex CLI | `cp -r refining-prompt/skills/refining-prompt ~/.agents/skills/` |
 | oh-my-pi (`omp`) | `cp -r refining-prompt/skills/refining-prompt ~/.omp/agent/skills/` |
 
@@ -61,8 +62,8 @@ refine: make a slide deck for next week's parent meeting about our new reading p
 The flag does not appear in the result. The skill turns it into a sentence
 asking the model to spend as many tokens as it takes, check its work, and keep
 improving until it is proud of the result. It also reminds you to raise the
-model's effort setting (Opus 5.5 Extra in the Claude app, high effort in Claude
-Code), because words in a prompt cannot change that setting.
+model's effort or reasoning setting before pasting (for example, High/Extra
+effort in your tool), because words in a prompt cannot change that setting.
 
 The skill only writes the prompt. Paste the result into a new session to run it.
 
@@ -98,10 +99,12 @@ hand following the skill.
 
 ## Files
 
-- `skills/refining-prompt/SKILL.md`: the workflow, the effort rules and both
-  templates.
+- `skills/refining-prompt/SKILL.md`: the workflow, coworker-message template,
+  effort rules and writing rules.
+- `skills/refining-prompt/references/full-brief.md`: full-brief template,
+  localized Vietnamese headings, word-budget discipline and long-run instructions.
 - `skills/refining-prompt/references/domain-guides.md`: the usual form,
-  self-checks, done criteria, avoid lists and questions for design, website
+  self-checks, done criteria, guardrails and questions for design, website
   features, course materials, compliance research, marketing and stock analysis.
 - `skills/refining-prompt/references/example.md`: the three examples the skill
   itself reads.

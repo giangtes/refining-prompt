@@ -3,7 +3,8 @@
 Each section gives the usual form, typical self-checks, done criteria, avoid
 items and questions for one field. Treat them as a menu: pick what fits the
 draft, and turn the questions into answer options. Never copy a whole section
-into the prompt.
+into the prompt. Express style and quality targets positively; use the `Avoid`
+items only for hard guardrails or anti-patterns the user explicitly selects.
 
 ## Visual or UI design (landing page, slide, poster, brand asset)
 
@@ -38,8 +39,8 @@ Usual form: coworker message. Full brief when it touches production, data
 migrations, payments or shared code across many files.
 
 Self-check:
-- Run the named tests, then use the feature on the preview or staging site with
-  the right user role.
+- Run the named tests (and `scripts/preflight.sh` if the repo has one), then
+  use the feature on the preview or staging site with the right user role.
 
 Done means:
 - The feature works on the named route for the named user role.

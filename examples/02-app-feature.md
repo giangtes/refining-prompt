@@ -31,7 +31,7 @@ Ask me only if the data cannot tell "late" apart from "present".
 
 **What changed:** the task needs no headings: one feature, no production,
 nothing destructive, so the skill wrote a coworker message and asked a single
-question. "think step by step and be careful" was removed (Opus 5.5 decides how
-to think); the concrete self-check at the end does the job of "careful". The
+question. "think step by step and be careful" was removed (strong models decide
+how to think); the concrete self-check at the end does the job of "careful". The
 skill assumed teachers export only their own classes and that staging is the
 finish line, and listed both as assumptions to confirm.
