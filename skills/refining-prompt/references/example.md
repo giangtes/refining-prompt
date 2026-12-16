@@ -28,13 +28,13 @@ Bối cảnh:
 Dùng các skill: skill lập kế hoạch trước, skill triển khai sau khi tôi duyệt kế hoạch.
 
 Xong nghĩa là:
-- Mỗi mục từ vựng, ngữ pháp, bài đọc kèm sách + unit + trang.
-- Band khớp config/courses.yaml cho khóa lớp 7; không tự ước lượng CEFR.
+- Chỉ ghi trong thư mục của Unit 3 lớp 7; mỗi mục từ vựng, ngữ pháp, bài đọc kèm sách + unit + trang.
+- Band khớp config/courses.yaml cho khóa lớp 7.
 - Đủ 5 buổi, nhãn T1…T5, mỗi buổi có đủ phiếu bài tập, tài liệu lý thuyết và bài về nhà.
 - Bộ test của repo chạy xanh.
 
 Tự kiểm:
-- Render PDF và đọc từng trang trước khi gửi tôi.
+- Render PDF và đọc trực tiếp từng trang trước khi gửi tôi, đính kèm kết quả chạy test.
 - Mở từng trang sách được trích và đối chiếu với nội dung đã soạn.
 
 Tránh:
@@ -43,18 +43,16 @@ Tránh:
 - Nguồn không có trong danh sách sách đã duyệt.
 
 Chỉ dừng lại hỏi tôi khi kế hoạch đã xong, hoặc khi một cuốn sách tôi gửi không
-có nội dung dùng được. Ngoài ra cứ làm tiếp và ghi trạng thái trong cùng tin nhắn
-với bước tiếp theo.
-
-Giữ checklist trong thư mục kế hoạch và đánh dấu từng mục khi xong.
-
-Kết thúc bằng ba mục: Vướng ở tôi, Đã thay đổi, Phát hiện.
+có nội dung dùng được; việc đọc file, soạn nháp và chạy test trong phạm vi Unit 3 cứ làm thẳng.
 ```
+
+The closing-headings line is left out here because this repo's rule files
+already require it.
 
 Changes made:
 - Added the purpose (teachers print it next week) and the course.
-- Turned "làm syllabus" into four checkable done conditions from the repo rules, plus
-  two self-checks the model runs before sending.
+- Turned "làm syllabus" into four checkable done conditions, plus two self-checks the
+  model runs before sending; repo rules are pointed to, not copied.
 - Added one stopping point after the plan, as the user chose.
 - Wrote every heading in Vietnamese to match the draft.
 - Assumption to confirm: Unit 3 follows the textbook's own order.
@@ -77,20 +75,22 @@ Làm một trang HTML tóm tắt kết quả khảo sát phụ huynh quý 3 từ
 để ban giám đốc xem trên laptop trong buổi họp tháng. Nhắm tới chất lượng đồ họa dữ liệu
 của các báo lớn như New York Times; có thể thêm biểu đồ tương tác nếu nó giúp đọc nhanh
 hơn, phần còn lại bạn tự quyết. Mọi con số lấy từ file, không thêm số liệu ngoài file.
-Việc này quan trọng: cứ dùng nhiều token. Khi có bản đầu, mở trang ở khổ 1440 px, chụp
-màn hình, đối chiếu từng con số với file, sửa chỗ chưa đạt và lặp lại đến khi bạn tự hào
-về nó. Đừng dừng ở bản đầu tiên.
+Làm trọn chứ không dừng ở bản tối thiểu: mọi câu hỏi khảo sát đều có mặt và mỗi biểu đồ
+đọc được không cần lời giải thích. Khi có bản đầu, mở trang ở khổ 1440 px, chụp màn hình,
+đối chiếu từng con số với file và sửa mọi chỗ lệch, rồi đính kèm ảnh chụp. Nếu cùng một
+chỗ vẫn lệch sau ba vòng sửa thì dừng lại và báo chỗ đó kèm ảnh.
 Chỉ hỏi tôi nếu file thiếu dữ liệu cho một câu hỏi khảo sát.
 ```
 
 Changes made:
 - Coworker message: one page, nothing destructive, so no headings.
-- `--ultra` became the effort sentence; the flag itself is not in the prompt.
+- `--ultra` became a statement of what complete means here plus a check-and-fix loop that
+  stops after three rounds; the flag itself is not in the prompt.
 - "có thể thêm biểu đồ tương tác" stays a suggestion, not a requirement.
 - "đẹp như infographic báo" became a reference to aim at; confirm New York Times is the
   style you meant.
-- Before pasting, raise the model's effort/reasoning setting to its highest tier in
-  your tool (for example, High/Extra effort).
+- You did not say where this runs, so raise the host's reasoning setting before pasting
+  (in Claude Code that is `/effort high`).
 
 ## Example 3: a draft that is already good
 

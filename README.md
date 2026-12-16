@@ -59,11 +59,23 @@ Add `--ultra` when the task deserves maximum effort:
 refine: make a slide deck for next week's parent meeting about our new reading program --ultra
 ```
 
-The flag does not appear in the result. The skill turns it into a sentence
-asking the model to spend as many tokens as it takes, check its work, and keep
-improving until it is proud of the result. It also reminds you to raise the
-model's effort or reasoning setting before pasting (for example, High/Extra
-effort in your tool), because words in a prompt cannot change that setting.
+The flag does not appear in the result. The skill turns it into a sentence that
+says what a complete result includes for this task, plus a check-and-fix loop
+that stops and reports after three failed rounds. It also names the effort
+control of the tool you will paste into (for example `/effort high` in Claude
+Code, or the High/Extra thinking level in Antigravity).
+
+It also writes prompts for work that runs somewhere else:
+
+```text
+write a prompt to run Topic 07 in another worktree, beside the two sessions doing Topic 08 and the mock test
+write a brief for a subagent to find broken links in docs/, read-only
+```
+
+For a worktree it states the branch and base commit, which files the session
+owns, which shared files to leave alone, whether it may commit or push, and
+what to hand back. For a subagent it replaces "ask me" with what to do when
+blocked and says what the final message must contain.
 
 The skill only writes the prompt. Paste the result into a new session to run it.
 

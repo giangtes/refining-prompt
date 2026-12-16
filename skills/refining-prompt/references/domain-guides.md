@@ -22,7 +22,9 @@ Done means:
 - The user has three directions to choose from before one is polished (when
   the user wants options).
 
-Avoid (offer these as a checklist; the user picks):
+Avoid (offer these as a checklist only when a question round happens; the
+user picks, and the list grows after the first result shows the model's
+defaults):
 - Cream or off-white background, italic accent words in headings, numbered
   "01 / 02 / 03" section labels, monospace labels, pill-shaped buttons.
 - Stock-photo people, purple-to-blue gradients, emoji as icons.
@@ -39,7 +41,7 @@ Usual form: coworker message. Full brief when it touches production, data
 migrations, payments or shared code across many files.
 
 Self-check:
-- Run the named tests (and `scripts/preflight.sh` if the repo has one), then
+- Run the named tests and the repo's own check command if it has one, then
   use the feature on the preview or staging site with the right user role.
 
 Done means:
@@ -164,6 +166,6 @@ Ask:
 
 ## Anything else
 
-Use the checklist in `SKILL.md`; the coworker message is the usual form. The
+Use the steps in `SKILL.md`; the coworker message is the usual form. The
 first question is usually "What will you do with the result?", because the
 answer sets the purpose and how the work should be checked.
