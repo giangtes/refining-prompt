@@ -1,127 +1,70 @@
 # refining-prompt
 
-An agent skill that rewrites a rough prompt before any work starts, so the model
-knows three things:
+[Tiếng Việt](README.vi.md) · [Examples](skills/refining-prompt/references/examples.md) · [Design notes in Vietnamese](docs/research.vi.md)
 
-- what to do, and why (who uses the result),
-- how much effort to spend,
-- how to check its own work before calling it done.
+Turn a rough idea into one prompt you can paste into a fresh session. The skill looks for what matters to you, checks the available context and asks only about decisions that could change the result.
 
-For most tasks it writes a short message, the way you would brief a capable
-coworker. For long, risky or regulated work (production, deleting data, legal
-or financial research) it writes a full brief with done criteria, things to
-avoid, stop points and the report shape. A full brief says each point once,
-points to project files instead of copying their rules or lists, and stays
-under about 450 words plus paths. If your draft is already good, it returns it
-almost unchanged.
+For open-ended work, it aims high. A teacher who says “the same three kids always answer first” might get a prompt for a game so engaging that even the quietest student asks for another round after losing. The prompt gives the next agent a way to test the rules by trying to let one player dominate. Only the class can tell you if they want to play again.
 
-It asks at most one question for a short message and up to four for a full
-brief, and checks the project files the prompt will point to. It removes lines
-like "think step by step" but keeps your own requests about effort. It writes
-in the language of your draft, including Vietnamese.
-
-## Install
-
-Clone once:
-
-```bash
-git clone https://github.com/giangtes/refining-prompt.git
-```
-
-Then copy the skill folder to where your tool looks for skills:
-
-| Tool | Command |
-|---|---|
-| Claude Code (all projects) | `cp -r refining-prompt/skills/refining-prompt ~/.claude/skills/` |
-| Claude Code (one project) | `cp -r refining-prompt/skills/refining-prompt <project>/.claude/skills/` |
-| Antigravity | `ln -s ~/.claude/skills/refining-prompt ~/.gemini/config/skills/refining-prompt` (or copy the folder there) |
-| Codex CLI | `cp -r refining-prompt/skills/refining-prompt ~/.agents/skills/` |
-| oh-my-pi (`omp`) | `cp -r refining-prompt/skills/refining-prompt ~/.omp/agent/skills/` |
-
-oh-my-pi also loads `~/.claude/skills` when `skills.enableClaudeUser` is `true`
-in `~/.omp/agent/config.yml`, so a Claude Code install may already cover it.
-
-Start a new session after copying so the tool picks up the skill.
+For precise edits, it keeps the scope narrow. It preserves your language, required inputs, constraints and tentative suggestions. By default it returns the prompt. To have it do the work too, explicitly ask it to run the prompt here.
 
 ## Use
 
-Ask for it by name or just ask for a better prompt:
+In Codex use `$refining-prompt`. In Claude Code use `/refining-prompt`. You can also say “refine my prompt” or “viết lại prompt”. Each line below is a separate request.
 
 ```text
-/refining-prompt add CSV export to the attendance page, use my plan skill first
-refine my prompt: research the new data privacy rules for my language center
-viết lại prompt: soạn đề kiểm tra giữa kỳ tiếng Anh lớp 8, 40 câu
+$refining-prompt Make a vocabulary game for the last seven minutes of class.
+$refining-prompt --gpt Fix the mobile sign-up form. Parents lose their entries when one field is invalid.
+/refining-prompt --claude --ultra Design a reading festival poster from these school photos.
+$refining-prompt --gemini Soạn đề theo ma trận và sách gửi kèm. Chỉ dùng đề cũ để canh độ khó.
+$refining-prompt --gemini See if we can make grade exports 100x faster while preserving the workbook.
 ```
 
-Add `--ultra` when the task deserves maximum effort:
+### Optional tags
 
-```text
-refine: make a slide deck for next week's parent meeting about our new reading program --ultra
+| Tag | How it shapes the prompt |
+| --- | --- |
+| `--gpt` | Describe what a finished result looks like and where the agent can try another approach. |
+| `--claude` | Give the full problem, relevant references and the level of polish and review you want. |
+| `--gemini` | Use one tag for all Gemini tasks. Clarify the role of each input or how to test an improvement against a baseline, as appropriate. |
+| `--ultra` | Spend extra care on the hardest part and its verification. Works alone or with any destination. |
+
+Omit the destination for a portable prompt. You can also name it naturally, such as “for Gemini”. Tags guide the wording. They never switch the running model, change its settings or grant permissions. The resulting prompt leaves out these tags, preserving literal flags in commands or quotations.
+
+## Install
+
+Clone the repository or use the downloaded ZIP. The ZIP already contains the `refining-prompt/` folder. From a clone, install only [skills/refining-prompt/](skills/refining-prompt/), including its `references/` directory.
+
+```bash
+git clone https://github.com/giangtes/refining-prompt.git
+cd refining-prompt
 ```
 
-The flag does not appear in the result. The skill turns it into a sentence that
-says what a complete result includes for this task, plus a check-and-fix loop
-that stops and reports after three failed rounds. It also names the effort
-control of the tool you will paste into (for example `/effort high` in Claude
-Code, or the High/Extra thinking level in Antigravity).
+Choose the skills directory for your application.
 
-It also writes prompts for work that runs somewhere else:
+| Application | Directory |
+| --- | --- |
+| Codex CLI | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` or `.claude/skills/` inside the target project |
+| Antigravity | `~/.gemini/config/skills/` |
+| oh-my-pi | `~/.omp/agent/skills/` |
 
-```text
-write a prompt to run Topic 07 in another worktree, beside the two sessions doing Topic 08 and the mock test
-write a brief for a subagent to find broken links in docs/, read-only
+For a fresh Codex installation on macOS or Linux, run these commands from the repository root.
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+cp -R skills/refining-prompt "$HOME/.agents/skills/"
 ```
 
-For a worktree it states the branch and base commit, which files the session
-owns, which shared files to leave alone, whether it may commit or push, and
-what to hand back. For a subagent it replaces "ask me" with what to do when
-blocked and says what the final message must contain.
+When upgrading a copied installation, back up any personal changes and replace the entire skill folder so obsolete reference files are left behind. A symlink to this checkout already follows changes. Start a new session to reload the skill.
 
-The skill only writes the prompt. Paste the result into a new session to run it.
+## Review and test
 
-## Examples
+- [Skill entry point](skills/refining-prompt/SKILL.md)
+- [Destinations and handoffs](skills/refining-prompt/references/handoffs.md)
+- [Checks for exams, games, websites, graphics and research](skills/refining-prompt/references/quality.md)
+- [20 evaluation cases](evals/evals.json)
 
-A quick taste. The draft:
+In a fresh session, send only the case's `prompt`. Supply `reply` if the skill asks a matching question. Compare the response with `expected_output`. For a stronger comparison, give the resulting prompt to another session with the same inputs and judge the actual deliverable. Keep real-world actions simulated during evaluation.
 
-```text
-improve my prompt: check if our center posting student photos on facebook is legal
-```
-
-After four questions, the skill returns a full brief that names the country and
-the students' ages, asks for a short answer first, requires a cited source for
-every legal claim, asks for a consent form parents can sign, lists what to avoid
-(blogs as the only source, draft laws presented as in force), and ends with "mark
-anything you could not confirm". The full version is in example 4.
-
-| # | Field | Draft language | Example |
-|---|---|---|---|
-| 1 | Landing page design | Vietnamese | [examples/01-landing-page-design.md](examples/01-landing-page-design.md) |
-| 2 | Web app feature (short message) | English | [examples/02-app-feature.md](examples/02-app-feature.md) |
-| 3 | English test for a class | Vietnamese | [examples/03-english-test.md](examples/03-english-test.md) |
-| 4 | Compliance research | English | [examples/04-compliance-research.md](examples/04-compliance-research.md) |
-| 5 | Stock analysis | English | [examples/05-stock-analysis.md](examples/05-stock-analysis.md) |
-| 6 | A prompt that is already good | English | [examples/06-already-good.md](examples/06-already-good.md) |
-| 7 | Slide deck with `--ultra` | English | [examples/07-ultra-flag.md](examples/07-ultra-flag.md) |
-
-Each file shows the draft, the questions the skill asked, and the final prompt.
-Examples 1, 3 and 4 are adapted from real test runs, with project names and paths
-changed; example 2 was rewritten by hand for the short-message form, example 6
-uses a prompt Boris Cherny shared publicly, and examples 5 and 7 were written by
-hand following the skill.
-
-## Files
-
-- `skills/refining-prompt/SKILL.md`: the workflow, coworker-message template,
-  effort rules and writing rules.
-- `skills/refining-prompt/references/full-brief.md`: full-brief template,
-  localized Vietnamese headings, word-budget discipline and long-run instructions.
-- `skills/refining-prompt/references/domain-guides.md`: the usual form,
-  self-checks, done criteria, guardrails and questions for design, website
-  features, course materials, compliance research, marketing and stock analysis.
-- `skills/refining-prompt/references/example.md`: the three examples the skill
-  itself reads.
-- `examples/`: seven before-and-after examples for people.
-
-## License
-
-MIT
+[Legacy snapshot](https://github.com/giangtes/refining-prompt/tree/f6d58f28f5a2fac316af10d89ed4632431b083bb) · [MIT license](LICENSE)
