@@ -7,6 +7,7 @@ Choose the part that distinguishes a usable result from a convincing miss. These
 **What is being measured?** For an actual exam, prefer the approved blueprint, taught units, time and scoring rules over a generic grade-level guess. A sample might illustrate difficulty only. For practice, feedback about a likely mistake may matter more than a score. Do not invent a curriculum, a book page, a grading policy or an exception to a source restriction.
 
 - Check counts, weighting and coverage against the blueprint. Solve the student version without relying on the proposed key, then compare. For a single-best-answer question, try to defend the strongest distractor. Revise ambiguous items. A distractor should correspond to a plausible error.
+- For reading or listening comprehension, hide the passage or mute the recording. Look for questions answerable from the options alone. Then verify each answer against the passage or actual audio. If only a transcript is available, say the audio remains unchecked.
 - For open writing, allow valid alternatives and check whether the scoring criteria distinguish levels of performance. Separate teacher material from anything pupils receive. For a print job, inspect rendered pages for answer leaks, split options, missing marks and broken Vietnamese glyphs.
 - If a required section depends on approved material that is absent, keep the gap explicit. Finish independent sections when appropriate. A partial exam cannot be labelled ready to administer.
 
@@ -15,7 +16,7 @@ Choose the part that distinguishes a usable result from a convincing miss. These
 **What should the player feel and repeatedly do?** A class shouting answers at one projector and students playing individually on phones imply different controls and pacing. Give the designer room to invent the mechanic when the player experience is clear.
 
 - Play a representative sequence on the intended input device. Try a mistake, recovery, ending and replay where applicable. Check for stuck states, double scoring and stale timers. For learning games, check whether a player can win by guessing quickly without using the target skill.
-- For animation, inspect transitions at normal speed as well as key poses. Look for sliding contacts, abrupt cuts or mismatched input and feedback. Screenshots alone cannot establish timing. Keep claims about enjoyment provisional until real players try it.
+- Watch the rendered sequence at normal speed with sound when present. Check transitions, contact points and whether sound cues line up with the action. Screenshots alone cannot establish timing. Keep claims about enjoyment provisional until real players try it.
 
 ## Sites and apps
 

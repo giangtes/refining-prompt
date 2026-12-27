@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-**Viết ra điều mình thật sự muốn, kể cả lúc chưa biết gọi tên nó thế nào.** Skill đọc bối cảnh, hỏi phần còn thiếu có thể làm đổi hướng, rồi trả một prompt để bạn mang sang phiên khác. Nó chỉ thực hiện luôn khi bạn yêu cầu rõ trong chính phiên này.
+**Viết ra điều mình thật sự muốn, kể cả lúc chưa biết gọi tên nó thế nào.** Skill đọc bối cảnh, hỏi phần còn thiếu có thể làm đổi hướng, rồi viết prompt cho phiên mới hoặc lời nhắn tiếp cho phiên đang làm. Nó chỉ thực hiện luôn khi bạn yêu cầu rõ trong chính phiên này.
+
+“Chắc game dễ quá” là giả thuyết cần kiểm tra. “Tăng tốc 15% từ vòng 3” là quyết định đã chốt. Khi bạn muốn chỉnh tiếp, prompt nêu phần cần đổi, phần giữ nguyên và cách thử lại từ góc nhìn người dùng.
 
 [Đọc skill](skills/refining-prompt/SKILL.md) · [Căn cứ thiết kế và nguồn](docs/research.vi.md) · [Ví dụ hội thoại](skills/refining-prompt/references/examples.md) · [Tình huống thử](evals/evals.json)
 
@@ -53,6 +55,6 @@ Cài thư mục [skills/refining-prompt](skills/refining-prompt/) vào [vị tr�
 
 ## Kiểm tra chất lượng
 
-Dùng cùng đầu vào, tệp, câu trả lời, model, công cụ và mức suy luận. Thử bản nháp gốc, prompt dùng chung và prompt có tag trong các phiên sạch. Chỉ gửi trường `prompt` của [bộ thử](evals/evals.json) cho bên viết prompt. Người thử giữ đáp án và chỉ cung cấp `reply` khi có câu hỏi tương ứng.
+Dùng cùng đầu vào, tệp, câu trả lời, model, công cụ và mức suy luận. Thử bản nháp gốc, prompt dùng chung và prompt có tag trong các phiên sạch. Chỉ gửi trường `prompt` của [24 tình huống thử](evals/evals.json) cho bên viết prompt. Người thử giữ đáp án và chỉ cung cấp `reply` khi có câu hỏi tương ứng.
 
 Đánh giá hai lần. Đầu tiên, bản viết lại có giữ đúng ý, hỏi đáng công, tránh bịa và truyền đủ bối cảnh không? Sau đó, đưa riêng prompt và đầu vào cho một phiên khác thực hiện. Giấu tên phiên bản và so sản phẩm. Với yêu cầu về độ táo bạo, xem cách giải có thay đổi và có đem lại giá trị không. Nếu thêm tag chỉ làm prompt dài hơn, ưu tiên bản dùng chung. Các ca về hành động có tác động thật chỉ thử trên tình huống giả lập.

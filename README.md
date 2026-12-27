@@ -2,7 +2,9 @@
 
 [Tiếng Việt](README.vi.md) · [Examples](skills/refining-prompt/references/examples.md) · [Design notes in Vietnamese](docs/research.vi.md)
 
-Turn a rough idea into one prompt you can paste into a fresh session. The skill looks for what matters to you, checks the available context and asks only about decisions that could change the result.
+Turn a rough idea into a prompt for a fresh session or a short follow-up for work in progress. The skill looks for what matters to you, checks the available context and asks only about decisions that could change the result.
+
+“Maybe the game is too easy” invites investigation. “Increase the speed by 15% from round three” is a decision. For a follow-up, the prompt specifies what to change, what to keep and how to check the result as the user would experience it.
 
 For open-ended work, it aims high. A teacher who says “the same three kids always answer first” might get a prompt for a game so engaging that even the quietest student asks for another round after losing. The prompt gives the next agent a way to test the rules by trying to let one player dominate. Only the class can tell you if they want to play again.
 
@@ -63,7 +65,7 @@ When upgrading a copied installation, back up any personal changes and replace t
 - [Skill entry point](skills/refining-prompt/SKILL.md)
 - [Destinations and handoffs](skills/refining-prompt/references/handoffs.md)
 - [Checks for exams, games, websites, graphics and research](skills/refining-prompt/references/quality.md)
-- [20 evaluation cases](evals/evals.json)
+- [24 evaluation cases](evals/evals.json)
 
 In a fresh session, send only the case's `prompt`. Supply `reply` if the skill asks a matching question. Compare the response with `expected_output`. For a stronger comparison, give the resulting prompt to another session with the same inputs and judge the actual deliverable. Keep real-world actions simulated during evaluation.
 

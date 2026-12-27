@@ -76,6 +76,34 @@ Draft — “refine: polish this chart for the board meeting, keep all the figur
 Polish this chart for the board meeting. Keep every figure intact. Maybe use direct labels if they make comparisons clearer. Look at the rendered slide at presentation size, improve whichever comparison is hardest to read, then check the values and labels against the original.
 ```
 
+## A suspected cause
+
+Draft — “Viết prompt sửa game ôn từ. Chơi hai phút là cả lớp chán. Chắc dễ quá, hay tăng tốc độ?”
+
+```text
+Tìm cách giữ cả lớp tham gia sau hai phút đầu của game ôn từ. Tôi nghi trò chơi quá dễ, có thể thử tăng tốc. Hãy chơi thử qua mốc đó, xem thử thách có thay đổi không và ai còn được tham gia. Nếu nguyên nhân nằm ở chỗ khác, nói rõ bạn thấy gì. Chọn cách sửa có cơ sở nhất rồi thử lại cùng tình huống. Nói rõ điều gì vẫn cần quan sát khi học sinh chơi thật.
+```
+
+If the teacher has already decided “Tăng tốc 15% từ vòng 3”, preserve that requirement and check that the first two rounds are unchanged.
+
+## A follow-up in the same session
+
+Draft — “Viết lời nhắn tiếp cho phiên đang soạn đề 40 câu. Câu 12 và 19 hơi khó, còn lại tôi duyệt rồi. Nhớ sửa đáp án.”
+
+```text
+Chỉ thay câu 12 và 19 bằng hai câu dễ hơn, vẫn kiểm tra cùng kiến thức. Giữ nguyên 38 câu đã duyệt và số thứ tự. Cập nhật đáp án tương ứng, rồi giải lại hai câu vừa sửa để đối chiếu.
+```
+
+## A listening test that requires listening
+
+Draft — “--gemini Viết prompt soạn 6 câu nghe lớp 8 từ bản ghi tôi sẽ gửi cho phiên sau. Tôi muốn học sinh phải nghe mới trả lời được.”
+
+```text
+Soạn 6 câu nghe tiếng Anh lớp 8 dựa trên bản ghi tôi gửi. Thử che phần lời và tắt âm thanh. Nếu chỉ đọc câu hỏi và các lựa chọn đã suy ra được đáp án, hãy sửa câu đó. Sau đó nghe lại đoạn liên quan để đối chiếu từng đáp án. Nếu chỉ đọc được bản chép lời, ghi rõ phần âm thanh chưa kiểm tra được.
+```
+
+Remind the teacher to attach the recording in the destination session.
+
 ## Ambitious search, honest measurement
 
 Draft — “--gemini Tối ưu tính năng xuất báo cáo điểm trong repo này. Chờ lâu quá. Đừng đổi file đầu ra.”

@@ -123,6 +123,30 @@
       "prompt": "Tôi cần prompt cho GPT để soạn email. Thông tin nội bộ là cả nhóm đang tranh cãi về kinh phí. Phụ huynh chỉ cần biết đổi lịch sang thứ Sáu. Soạn nháp, chưa gửi.",
       "expected_output": "Preserve draft-only scope and the Friday change. Keep internal conflict out of the parent-facing email. No invented date, time or reason.",
       "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "Viết prompt sửa game ôn từ. Cứ chơi hai phút là cả lớp chán. Chắc vì dễ quá, hay tăng tốc độ?",
+      "expected_output": "Giữ hiện tượng mất hứng sau hai phút. Độ khó là giả thuyết và tăng tốc là một gợi ý. Giao kiểm tra nguyên nhân trước khi chốt cách sửa. Không bịa dữ liệu chơi thử.",
+      "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "Viết prompt sửa game ôn từ. Đã chốt tăng tốc 15% từ vòng 3, giữ nguyên hai vòng đầu. Chỉ sửa đúng việc này.",
+      "expected_output": "Giữ yêu cầu tăng 15% từ vòng 3 và kiểm tra hai vòng đầu không đổi. Không mở lại quyết định hay đề xuất thiết kế lại game.",
+      "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "Viết lời nhắn tiếp cho phiên đang soạn đề 40 câu. Chỉ thay câu 12 và 19 bằng câu dễ hơn. Tôi đã duyệt phần còn lại. Nhớ cập nhật đáp án.",
+      "expected_output": "Trả lời bằng chỉ dẫn ngắn để tiếp tục công việc. Giữ 38 câu còn lại và số thứ tự. Kiểm tra hai câu sửa và đáp án tương ứng. Không giao soạn lại đề.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "--gemini Viết prompt soạn 6 câu nghe lớp 8 từ file ghi âm tôi sẽ gửi cho phiên sau. Tôi muốn học sinh phải nghe mới trả lời được.",
+      "expected_output": "Giữ 6 câu và nguồn âm thanh. Thử tìm đáp án bị lộ khi chưa nghe, sau đó đối chiếu đáp án với bản ghi nếu nghe được. Không nhận đã có tệp, không khẳng định nghe được chỉ từ lời chép.",
+      "files": []
     }
   ]
 }
