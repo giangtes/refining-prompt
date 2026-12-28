@@ -26,9 +26,17 @@ Các tag là chữ trong lời nhắn cho skill. Chúng không đổi model, g�
 
 ## Chọn model và mức effort
 
-Khi đã hiểu việc cần giao, skill gợi ý **một model, mức effort và lý do** ngay trên khối prompt. Bạn chỉ cần sao chép phần trong khối. Nếu có một đánh đổi đáng kể, skill có thể nêu thêm một lựa chọn. Ghi “chỉ trả prompt” để bỏ gợi ý.
+**Quy định của harness và project nơi chạy prompt được ưu tiên.** Skill kiểm tra các hướng dẫn và cấu hình mà nó có thể đọc, rồi chỉ gợi ý phần bạn còn được chọn. Cả phương án thay thế cũng phải nằm trong phạm vi cho phép. Tag và `--ultra` không mở rộng quyền chọn.
 
-Không ghi tag thì skill cân nhắc cả bốn model và vẫn viết prompt dùng chung. `--gemini` cho phép chọn Neon hoặc Carbon. `--gpt` hướng tới Astra, `--claude` hướng tới Opus. Nếu bạn đã chọn model hoặc mức effort, skill tôn trọng lựa chọn đó. `--ultra` ưu tiên chất lượng trong giới hạn bạn đặt, kể cả khi một lượt kiểm tra có ích hơn tăng effort.
+Ví dụ, project bài tập bắt buộc dùng Neon, cho phép `medium` và `high`, mặc định `medium`.
+
+- Với bài tập theo mẫu, skill có thể đề xuất giữ `medium`.
+- Khi rà đề đọc hiểu có thể có hai đáp án đúng, skill có thể đề xuất `high` và yêu cầu đối chiếu từng phương án với bài đọc.
+- Nếu harness còn giới hạn tối đa ở `medium`, chỉ còn một cấu hình hợp lệ. Skill bỏ dòng đề xuất và vẫn giữ yêu cầu đối chiếu trong prompt.
+
+Khi còn lựa chọn, skill ghi gợi ý và lý do ngay trên khối prompt. Ghi “chỉ trả prompt” để bỏ gợi ý. Nếu quy định mâu thuẫn và không có cấu hình hợp lệ, skill báo ngắn gọn khi định dạng cho phép.
+
+Khi không có giới hạn hay tag, skill cân nhắc cả bốn model và viết prompt dùng chung. `--gemini` cho phép chọn Neon hoặc Carbon. `--gpt` hướng tới Astra, `--claude` hướng tới Opus. Skill tôn trọng lựa chọn của bạn trong phạm vi được phép.
 
 Cùng là đề Anh 8, [cách chọn](skills/refining-prompt/references/models.md) phụ thuộc vào khâu khó nhất.
 
@@ -75,6 +83,6 @@ Cài thư mục [skills/refining-prompt](skills/refining-prompt/) vào [vị tr�
 
 ## Kiểm tra chất lượng
 
-Dùng cùng đầu vào, tệp, câu trả lời, model, công cụ và mức suy luận. Thử bản nháp gốc, prompt dùng chung và prompt có tag trong các phiên sạch. Chỉ gửi trường `prompt` của [40 tình huống thử](evals/evals.json) cho bên viết prompt. Người thử giữ đáp án và chỉ cung cấp `reply` khi có câu hỏi tương ứng.
+Dùng cùng đầu vào, tệp, câu trả lời, model, công cụ và mức suy luận. Thử bản nháp gốc, prompt dùng chung và prompt có tag trong các phiên sạch. Chỉ gửi trường `prompt` của [48 tình huống thử](evals/evals.json) cho bên viết prompt. Người thử giữ đáp án và chỉ cung cấp `reply` khi có câu hỏi tương ứng.
 
 Đánh giá hai lần. Đầu tiên, bản viết lại có giữ đúng ý, hỏi đáng công, tránh bịa và truyền đủ bối cảnh không? Sau đó, đưa riêng prompt và đầu vào cho một phiên khác thực hiện. Giấu tên phiên bản và so sản phẩm. Với yêu cầu về độ táo bạo, xem cách giải có thay đổi và có đem lại giá trị không. Nếu thêm tag chỉ làm prompt dài hơn, ưu tiên bản dùng chung. Các ca về hành động có tác động thật chỉ thử trên tình huống giả lập.

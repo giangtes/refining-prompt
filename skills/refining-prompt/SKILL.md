@@ -1,6 +1,6 @@
 ---
 name: refining-prompt
-description: "Write or improve an AI prompt, including a follow-up, and recommend a model and effort for running it. Use for 'viết lại prompt', 'viết lời nhắn tiếp cho AI', 'refine my prompt' or 'brief a subagent'."
+description: "Write or improve an AI prompt, including a follow-up, and recommend a model and effort when the destination allows a choice. Use for 'viết lại prompt', 'viết lời nhắn tiếp cho AI', 'refine my prompt' or 'brief a subagent'."
 license: MIT
 ---
 
@@ -40,6 +40,8 @@ Keep the promise honest. A stretch you introduce is an aim. Preserve any hard ta
 
 ## Write for the recipient
 
+Check the execution harness and project rules that apply where the prompt will run. Follow their model and effort limits before applying tags or preferences. Use [Model and effort](references/models.md) to resolve constraints and choose only among permitted combinations.
+
 Lead with the real job. Preserve the user's language, requested output language, exact names, paths, commands, skills and limits. Distinguish exploring, reviewing, planning, making and revising. When asked to build, empower the recipient to deliver a working result and fix problems within scope. Keep genuine approval points.
 
 Choose a check that could expose a convincing failure. Have the recipient try the result as its audience would, using the actual device, file or medium when available. Compare measured improvements against a fair baseline. Separate observable behavior from reactions only real users can confirm. A simple question or raw generator may need no check.
@@ -54,7 +56,7 @@ Read only what applies.
 
 ## Return
 
-Ask and wait only for a blocking decision when questions are welcome. Once the prompt is ready, use [Model and effort](references/models.md) to recommend **one model and effort for doing the work**. Put them just above the prompt with one short reason in the user's language. Only add an alternative for a meaningful tradeoff. Skip advice for prompt-only output, raw generators or incompatible formats.
+Ask and wait only for a blocking decision when questions are welcome. Once the prompt is ready, recommend **only what is still selectable** for doing the work. Omit the recommendation if both settings are fixed. Otherwise put one choice just above the prompt with a short reason in the user's language. Only add a permitted alternative for a meaningful tradeoff. Skip advice for prompt-only output, raw generators or incompatible formats.
 
 Return the prompt in one copyable fenced block unless asked otherwise. Keep good drafts nearly intact. Keep your advice out of the block. Other notes should cover only essential setup, missing inputs or consequential assumptions.
 

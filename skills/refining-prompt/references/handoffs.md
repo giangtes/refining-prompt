@@ -4,7 +4,7 @@ Use the recipient's actual access and interaction model. A model name alone tell
 
 ## Optional destination tags
 
-Treat `--gpt`, `--claude` and `--gemini` in the user's request as shorthand for the intended reader. Ordinary wording like “cho Gemini”, “cho Claude Code” or “for Astra” works too. Use one Gemini profile for the wording and recommend Neon or Carbon separately. Never ask the user to pick a Gemini variant to refine a prompt. A model mentioned as a subject, a quote or part of a command is not a destination. Without a target, write a portable prompt. If several targets are named, write one shared prompt unless the user wants variants.
+Treat `--gpt`, `--claude` and `--gemini` in the user's request as shorthand for the intended reader. Ordinary wording like “cho Gemini”, “cho Claude Code” or “for Astra” works too. Use one Gemini profile for the wording. Adapt to the permitted destination if a tag conflicts with its harness or project rules. Never ask the user to pick a Gemini variant to refine a prompt. A model mentioned as a subject, a quote or part of a command is not a destination. Without a target, write a portable prompt. If several targets are named, write one shared prompt unless the user wants variants.
 
 Adapt only where it helps. Keep the same job, ambition, language, permissions and standard of evidence across versions. The tag does not select a model, activate tools, change reasoning settings or grant access. Leave it out of the result. For a simple task the best versions may be identical.
 

@@ -4,6 +4,10 @@
 
 Mình dùng tài liệu hãng để xác định **mức nào có thể chọn**, thử nghiệm độc lập để xem **khi nào tăng effort đáng công**, và các dự án thực tế để tìm **phần khó cần giao cho AI**. Những lựa chọn cho lớp học bên dưới là đề xuất để thử. Chưa có thử nghiệm đối đầu cả bốn model trên đề thi, lớp học hay dự án của bạn.
 
+## Áp dụng trong từng project
+
+Trước khi dùng các ví dụ bên dưới, chỉ giữ những cặp model và effort mà cả harness lẫn project thực thi cho phép. Cấu hình mặc định là điểm bắt đầu. Cấu hình bắt buộc thì giữ nguyên. Nếu chỉ còn một cặp hợp lệ, skill bỏ phần đề xuất. Xem [ví dụ project bài tập](../skills/refining-prompt/references/examples.md#a-project-with-a-fixed-model).
+
 ## Những kết quả làm thay đổi cách chọn
 
 **Gemini 4 Neon.** Trong [thử nghiệm của Artificial Analysis](https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain), Neon `high` đạt 33,4% trên GDP.pdf, so với 28,0% ở `xhigh`. Trên chỉ số tổng hợp của cùng đợt đo, Neon `high` ngang Carbon `high` với chi phí mỗi nhiệm vụ dưới một nửa theo giá chuẩn lúc đo. Đây là lý do thử Neon `high` trước khi tổng hợp sách, bảng điểm và ma trận. Kết quả PDF chưa cho biết model nào viết câu hỏi sư phạm tốt hơn.

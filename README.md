@@ -8,7 +8,7 @@ Turn a rough idea into a prompt for a fresh session or a short follow-up for wor
 
 For open-ended work, it aims high. A teacher who says “the same three kids always answer first” might get a prompt for a game so engaging that even the quietest student asks for another round after losing. The prompt gives the next agent a way to test the rules by trying to let one player dominate. Only the class can tell you if they want to play again.
 
-For precise edits, it keeps the scope narrow. It preserves your language, required inputs, constraints and tentative suggestions. By default it returns the prompt with a recommendation. To have it do the work too, explicitly ask it to run the prompt here.
+For precise edits, it keeps the scope narrow. It preserves your language, required inputs, constraints and tentative suggestions. By default it returns the prompt with a recommendation when a choice is available. To have it do the work too, explicitly ask it to run the prompt here.
 
 ## Use
 
@@ -24,13 +24,15 @@ $refining-prompt --gemini See if we can make grade exports 100x faster while pre
 
 ### Model and effort
 
-Once the task is clear, expect one recommendation and a short reason above the copyable prompt.
+The destination harness and project rules come first. The skill checks accessible settings and recommends only what remains selectable. If a project requires Neon with medium or high effort, the skill suggests only an effort. If the harness caps effort at medium, it skips the recommendation entirely. Tags and alternatives stay within the same limits.
+
+When both settings are open, expect one recommendation and a short reason above the copyable prompt.
 
 > **Suggested · GPT-6.3 Astra · high** — The game needs a full playthrough to catch scoring and restart bugs.
 
 The [selection guide](skills/refining-prompt/references/models.md) weighs the hardest part of the job, required tools, time and cost. An alternative appears only for a meaningful tradeoff. Ask for “prompt only” to skip advice. Direct generator prompts also skip it.
 
-Without a tag, the skill considers all four models and writes a portable prompt. `--gemini` allows Gemini 4 Neon or Carbon, `--gpt` targets GPT-6.3 Astra and `--claude` targets Claude Opus 5.6. Explicit choices take priority. Available controls depend on the app and plan. `--ultra` never forces maximum effort. See the [research and worked examples](docs/model-selection.vi.md) in Vietnamese.
+Without a tag or restrictions, the skill considers all four models and writes a portable prompt. `--gemini` allows Gemini 4 Neon or Carbon, `--gpt` targets GPT-6.3 Astra and `--claude` targets Claude Opus 5.6. Explicit choices take priority within the allowed combinations. Available controls depend on the app and plan. `--ultra` never forces maximum effort. See the [research and worked examples](docs/model-selection.vi.md) in Vietnamese.
 
 ### Optional tags
 
@@ -75,7 +77,7 @@ When upgrading a copied installation, back up any personal changes and replace t
 - [Skill entry point](skills/refining-prompt/SKILL.md)
 - [Destinations and handoffs](skills/refining-prompt/references/handoffs.md)
 - [Checks for exams, games, websites, graphics and research](skills/refining-prompt/references/quality.md)
-- [40 evaluation cases](evals/evals.json)
+- [48 evaluation cases](evals/evals.json)
 
 In a fresh session, send only the case's `prompt`. Supply `reply` if the skill asks a matching question. Compare the response with `expected_output`. For a stronger comparison, give the resulting prompt to another session with the same inputs and judge the actual deliverable. Keep real-world actions simulated during evaluation.
 

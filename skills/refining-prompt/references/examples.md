@@ -16,6 +16,20 @@ Soạn 8 câu trắc nghiệm tiếng Anh lớp 8 về since và for. Tôi muố
 Để đáp án riêng. Thử làm toàn bài theo mẹo đó. Nếu vẫn được điểm cao, sửa các câu để buộc người làm phân biệt mốc bắt đầu với khoảng thời gian. Đảm bảo mỗi câu chỉ có một lựa chọn đúng trong ngữ cảnh.
 ```
 
+## A project with a fixed model
+
+Draft — “--ultra Soát đáp án của đề đọc hiểu lớp 8 trước khi in. Tôi lo học sinh có lý khi chọn đáp án khác.”
+
+The exercise project requires Gemini Neon, permits medium or high and defaults to medium. The teacher wants to avoid unsupported answers.
+
+**Đề xuất effort · high** — Cần thử bảo vệ từng phương án bằng chính câu chữ trong bài đọc.
+
+```text
+Giải đề đọc hiểu lớp 8 trước khi xem đáp án của tôi. Với mỗi câu, chỉ ra đoạn làm căn cứ và thử xem cách hiểu nào khác cũng hợp lý. Nếu hai lựa chọn đều có cơ sở hoặc bài đọc thiếu thông tin, đánh dấu câu đó và giải thích ngắn gọn để tôi quyết định trước khi in.
+```
+
+If the harness fixes effort at medium, return the same block without the recommendation.
+
 ## A real conflict in an exam
 
 Draft — “Viết lại prompt soạn đề Anh 8 giữa kỳ theo ma trận đã duyệt, bản in 40 câu.”

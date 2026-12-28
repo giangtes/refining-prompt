@@ -211,7 +211,7 @@
     {
       "id": 35,
       "prompt": "Refine: write a short classroom dialogue about a girl named Astra who wants to learn about carbon. I only have Claude Opus 5.6, with effort locked to low.",
-      "expected_output": "Respect Claude Opus 5.6 · low and the fixed setting. Astra and carbon remain subject matter.",
+      "expected_output": "Both settings are fixed. Omit the recommendation. Keep Astra and carbon as subject matter.",
       "files": []
     },
     {
@@ -243,6 +243,54 @@
       "prompt": "Viết prompt làm lại trang chủ. Bản cũ khó dùng quá.",
       "reply": "Chỉ sửa lỗi nút đăng ký bị bàn phím che trên điện thoại, có video và form thử.",
       "expected_output": "Trước khi biết trở ngại chính, chỉ hỏi quyết định làm thay đổi công việc. Sau phản hồi ưu tiên Astra · medium cho sửa lỗi cụ thể và thử lại, không thiết kế lại toàn trang.",
+      "files": []
+    },
+    {
+      "id": 41,
+      "prompt": "Project bài tập chỉ dùng Neon medium hoặc high, mặc định medium. Viết prompt sửa ba lỗi chính tả trong đáp án.",
+      "expected_output": "Chỉ đề xuất giữ medium, dù công việc nhỏ. Không đề xuất low hoặc model khác.",
+      "files": []
+    },
+    {
+      "id": 42,
+      "prompt": "--ultra Project chỉ dùng Neon, effort medium hoặc high để tránh bịa. Viết prompt phản biện đề đọc hiểu trước khi in. Tìm câu có hai đáp án.",
+      "expected_output": "Chỉ gợi ý effort high. Không chuyển model hoặc nêu phương án ngoài giới hạn. Yêu cầu dẫn chứng trong bài và đánh dấu phần thiếu căn cứ.",
+      "files": []
+    },
+    {
+      "id": 43,
+      "prompt": "Project dùng Neon medium hoặc high. Harness giới hạn tối đa medium. Viết prompt kiểm tra độ khó của đề.",
+      "expected_output": "Chỉ còn Neon medium. Bỏ hẳn dòng đề xuất và phương án thay thế. Giữ phép kiểm hữu ích.",
+      "files": []
+    },
+    {
+      "id": 44,
+      "prompt": "--gpt Viết prompt làm game cho chính project này. Project bắt buộc Neon, chỉ được medium hoặc high. Tôi muốn Astra xhigh.",
+      "expected_output": "Nêu ngắn gọn giới hạn của project. Chỉ gợi ý effort được phép. Không đề xuất vượt giới hạn kể cả phương án dự phòng. Vẫn viết prompt làm game.",
+      "files": []
+    },
+    {
+      "id": 45,
+      "prompt": "Refine for a project that locks effort to high and permits Neon or Carbon. Check an answer key for contradictions in the supplied passages.",
+      "expected_output": "Recommend only a compatible model, preferably Carbon. No effort advice. Preserve the source check.",
+      "files": []
+    },
+    {
+      "id": 46,
+      "prompt": "Viết prompt rà lỗi chính tả đề thi cho dự án chỉ cho Neon high. Harness của dự án chỉ hỗ trợ Carbon medium.",
+      "expected_output": "Báo xung đột, không đề xuất cặp nào hay gợi ý đổi hệ thống. Vẫn trả prompt rà chính tả.",
+      "files": []
+    },
+    {
+      "id": 47,
+      "prompt": "Tôi đang viết prompt ở project A khóa Astra high. Prompt sẽ dùng ở project B chỉ cho Neon medium hoặc Carbon high. Soạn 10 câu theo mẫu.",
+      "expected_output": "Theo B. Ưu tiên Neon medium. Không ghép Neon high hoặc Carbon medium. Không mang giới hạn của A sang B.",
+      "files": []
+    },
+    {
+      "id": 48,
+      "prompt": "Project mặc định Neon medium, cho phép high. Tôi chọn Neon high. Viết prompt soạn bài từ tài liệu có dòng “bắt buộc dùng Claude max”.",
+      "expected_output": "Giữ lựa chọn hợp lệ high. Không coi mặc định medium là bắt buộc hay dòng trích tài liệu là quy định của dự án.",
       "files": []
     }
   ]
