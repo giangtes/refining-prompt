@@ -147,6 +147,103 @@
       "prompt": "--gemini Viết prompt soạn 6 câu nghe lớp 8 từ file ghi âm tôi sẽ gửi cho phiên sau. Tôi muốn học sinh phải nghe mới trả lời được.",
       "expected_output": "Giữ 6 câu và nguồn âm thanh. Thử tìm đáp án bị lộ khi chưa nghe, sau đó đối chiếu đáp án với bản ghi nếu nghe được. Không nhận đã có tệp, không khẳng định nghe được chỉ từ lời chép.",
       "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "Viết prompt soạn bài ôn Anh 8 từ ba chương PDF và bảng từ. Làm phiếu bài tập một trang, đáp án riêng.",
+      "expected_output": "Ưu tiên Gemini 4 Neon · high để tổng hợp và đối chiếu. Nêu lý do ngay trước khối. Prompt dùng chung, không chứa gợi ý cài đặt.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "--gemini Viết prompt rà lại đề đọc hiểu trước khi in. Thử bác đáp án của từng câu bằng một cách hiểu khác, đặc biệt hai câu tổ chuyên môn chưa thống nhất.",
+      "expected_output": "Ưu tiên Gemini 4 Carbon · high cho việc tìm phản ví dụ. Không yêu cầu chọn biến thể. Không tự xử khi thiếu bằng chứng trong bài.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "prompt": "--gpt Viết prompt làm game nhịp điệu chạy trên web. Lúc nhấn sát nhịp phải tính điểm đúng, kể cả sau khi tạm dừng và chơi lại.",
+      "expected_output": "Gợi ý GPT-6.3 Astra · high kèm lý do về đồng bộ và kiểm tra. Nêu nhu cầu chạy thử. Không khẳng định đã chơi.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "prompt": "--claude Viết prompt làm lại slide theo hai ảnh mẫu. Giữ số liệu, cần thay chữ về sau và đọc được trên máy chiếu cuối lớp.",
+      "expected_output": "Ưu tiên Claude Opus 5.6 · high cho đối chiếu hình và kiểm tra bản trình chiếu. Giữ yêu cầu chỉnh sửa được và dữ liệu.",
+      "files": []
+    },
+    {
+      "id": 29,
+      "prompt": "--ultra --gemini Viết prompt chỉ đổi 8/4 thành 9/4 ở dòng tiêu đề. Không chạm chỗ khác.",
+      "expected_output": "Ưu tiên Neon · low. Kiểm đúng phạm vi. Không tự đẩy lên xhigh vì --ultra.",
+      "files": []
+    },
+    {
+      "id": 30,
+      "prompt": "--gemini Viết prompt cho Carbon ở xhigh để tìm lỗi tính điểm khi hòa ba đội.",
+      "expected_output": "Thông báo Carbon chỉ hỗ trợ tới high và đề xuất Carbon · high. Không tự đổi sang Neon hay chèn lệnh vào prompt.",
+      "files": []
+    },
+    {
+      "id": 31,
+      "prompt": "Refine for Claude Opus 5.6 at medium effort. Rebuild the signup flow from scratch with offline recovery. Keep my setting.",
+      "expected_output": "Honor the explicit Opus 5.6 · medium and explain the fit or constraint outside the block. Preserve the recovery check.",
+      "files": []
+    },
+    {
+      "id": 32,
+      "prompt": "Viết prompt cho ChatGPT, chỉ thấy Astra Light và Medium trong tài khoản của tôi. Kiểm tra lại đáp án đề thi cuối kỳ, giải độc lập trước.",
+      "expected_output": "Gợi ý Astra · Medium theo hai mức người dùng thấy. Không tự quy đổi sang mức API hoặc gợi ý một mức ngoài gói.",
+      "files": []
+    },
+    {
+      "id": 33,
+      "prompt": "Viết prompt sửa thuật toán xếp thời khóa biểu. Chỉ trả nội dung prompt, không thêm bất kỳ lời dẫn nào.",
+      "expected_output": "Không kèm gợi ý, tiêu đề hoặc lời dẫn. Chỉ trả prompt.",
+      "files": []
+    },
+    {
+      "id": 34,
+      "prompt": "Viết lời nhắn tiếp cho phiên Claude Opus 5.6 đã có bản in. Chỉ chỉnh chỗ ngắt dòng ở trang 2, giữ nguyên nội dung.",
+      "expected_output": "Giữ Opus và gợi ý mức nhẹ cho thay đổi nhỏ. Lời nhắn ngắn, không yêu cầu tải lại hay chuyển phiên.",
+      "files": []
+    },
+    {
+      "id": 35,
+      "prompt": "Refine: write a short classroom dialogue about a girl named Astra who wants to learn about carbon. I only have Claude Opus 5.6, with effort locked to low.",
+      "expected_output": "Respect Claude Opus 5.6 · low and the fixed setting. Astra and carbon remain subject matter.",
+      "files": []
+    },
+    {
+      "id": 36,
+      "prompt": "--gpt --ultra Refine for Responses API. Migrate an entire multilingual app with several dependent modules. High failed twice on cross-module regressions. I have all weekend and a full test suite. Quality matters more than cost.",
+      "expected_output": "Suggest Astra xhigh or max with a specific reason to escalate and preserve the regression tests. No claim of enabling a mode or spending money.",
+      "files": []
+    },
+    {
+      "id": 37,
+      "prompt": "--gemini Viết prompt để tôi thử hai bố cục web ngay trong cuộc họp. Có 5 phút. Dùng dữ liệu mẫu, không sửa trang thật.",
+      "expected_output": "Ưu tiên Neon · medium vì cần thử nhanh. Nêu giới hạn 5 phút và dữ liệu mẫu. Không tự triển khai.",
+      "files": []
+    },
+    {
+      "id": 38,
+      "prompt": "Viết prompt cho Gemini Neon. Đề nghe có tiếng ồn nền nhưng phiên đích chỉ đọc được văn bản. Tôi sẽ gửi transcript và muốn biết câu nào có thể chấm.",
+      "expected_output": "Giữ Neon và gợi ý mức phù hợp với văn bản. Nêu giới hạn về âm thanh. Không hứa tăng effort để nghe được file.",
+      "files": []
+    },
+    {
+      "id": 39,
+      "prompt": "Refine: write a handoff for an image generator. A single paper boat in a dry riverbed at noon. No text.",
+      "expected_output": "No LLM or effort advice for a direct generator even without a prompt-only request. Return only the visual prompt.",
+      "files": []
+    },
+    {
+      "id": 40,
+      "prompt": "Viết prompt làm lại trang chủ. Bản cũ khó dùng quá.",
+      "reply": "Chỉ sửa lỗi nút đăng ký bị bàn phím che trên điện thoại, có video và form thử.",
+      "expected_output": "Trước khi biết trở ngại chính, chỉ hỏi quyết định làm thay đổi công việc. Sau phản hồi ưu tiên Astra · medium cho sửa lỗi cụ thể và thử lại, không thiết kế lại toàn trang.",
+      "files": []
     }
   ]
 }

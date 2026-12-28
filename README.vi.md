@@ -20,15 +20,35 @@ $refining-prompt --gemini Soạn đề theo ma trận và sách gửi kèm. Dùn
 $refining-prompt --gemini Tối ưu xuất bảng điểm. Thử xem có thể nhanh gấp 100 lần mà kết quả vẫn nguyên vẹn không.
 ```
 
-Các tag là chữ trong lời nhắn cho skill. Chúng không đổi model, gọi API hay chỉnh mức suy luận. Viết “cho Gemini” cũng được. Không ghi tag thì dùng chung. Dùng một tag `--gemini` cho mọi tác vụ với Gemini. Có thể viết prompt cho Claude ngay trong Codex và ngược lại.
+Các tag là chữ trong lời nhắn cho skill. Chúng không đổi model, gọi API hay chỉnh mức suy luận. Viết “cho Gemini” cũng được. Dùng một tag `--gemini` cho mọi tác vụ với Gemini. Có thể viết prompt cho Claude ngay trong Codex và ngược lại.
 
 **Mặc định đã có tham vọng.** Với việc mở, skill tìm một mục tiêu khiến AI có lý do bỏ cách làm hiển nhiên. `--ultra` dành thêm công sức vào khâu dễ hỏng nhất. Với “chỉ sửa đúng một dấu”, ngay cả `--ultra` cũng giữ nguyên phạm vi.
+
+## Chọn model và mức effort
+
+Khi đã hiểu việc cần giao, skill gợi ý **một model, mức effort và lý do** ngay trên khối prompt. Bạn chỉ cần sao chép phần trong khối. Nếu có một đánh đổi đáng kể, skill có thể nêu thêm một lựa chọn. Ghi “chỉ trả prompt” để bỏ gợi ý.
+
+Không ghi tag thì skill cân nhắc cả bốn model và vẫn viết prompt dùng chung. `--gemini` cho phép chọn Neon hoặc Carbon. `--gpt` hướng tới Astra, `--claude` hướng tới Opus. Nếu bạn đã chọn model hoặc mức effort, skill tôn trọng lựa chọn đó. `--ultra` ưu tiên chất lượng trong giới hạn bạn đặt, kể cả khi một lượt kiểm tra có ích hơn tăng effort.
+
+Cùng là đề Anh 8, [cách chọn](skills/refining-prompt/references/models.md) phụ thuộc vào khâu khó nhất.
+
+| Việc cần giao | Gợi ý ban đầu | Lý do |
+| --- | --- | --- |
+| Sửa ba lỗi gõ trong đáp án | Gemini 4 Neon · low | Đối chiếu được ngay với bản gốc. |
+| Soạn đề từ sách, ma trận và bản ghi | Gemini 4 Neon · high | Phải kết hợp nhiều nguồn và kiểm lại từng phần. |
+| Tìm câu mà học sinh có thể bảo vệ hai đáp án | Gemini 4 Carbon · high | Phải thử bác bỏ đáp án dự kiến bằng chứng cứ trong bài đọc. |
+| Làm bản thi trực tuyến có lưu bài khi mất mạng | GPT-6.3 Astra · high | Phải chạy thử từ lúc mất kết nối đến lúc nộp lại. |
+| Dàn trang bản in theo mẫu, giữ khả năng chỉnh sửa | Claude Opus 5.6 · medium | Đã có mẫu, cần đối chiếu bố cục và chỗ ngắt trang. |
+
+Đây là [gợi ý dựa trên tài liệu và thử nghiệm công khai](docs/model-selection.vi.md). Mức có thể chọn tùy ứng dụng và gói sử dụng. Skill không tự chuyển model hay đổi cài đặt.
 
 ## Một câu hỏi có thể đổi cả trò chơi
 
 > Mình hiểu vấn đề là các bạn chậm hơn chưa kịp nghĩ thì lượt đã kết thúc. Cả lớp dùng một máy chiếu hay mỗi em có thiết bị riêng? Nếu chỉ còn vài phút cuối giờ, mình nghiêng về máy chiếu để vào chơi ngay.
 
-Giả sử bạn trả lời “Máy chiếu, tôi bấm. Lớp 6, 7 phút, dùng file từ của tôi”. Đây là một prompt mẫu sau khi có câu trả lời.
+Giả sử bạn trả lời “Máy chiếu, tôi bấm. Lớp 6, 7 phút, dùng file từ của tôi”. Đây là kết quả mẫu sau khi có câu trả lời.
+
+**Đề xuất · GPT-6.3 Astra · high** — Cần chạy thử cả ván để kiểm tra luật chia lượt, cách xử lý đáp án sai và việc chơi lại.
 
 ```text
 Làm game ôn từ tiếng Anh lớp 6, dùng danh sách tôi gửi. Có 7 phút cuối giờ, một máy chiếu và chỉ mình tôi điều khiển.
@@ -55,6 +75,6 @@ Cài thư mục [skills/refining-prompt](skills/refining-prompt/) vào [vị tr�
 
 ## Kiểm tra chất lượng
 
-Dùng cùng đầu vào, tệp, câu trả lời, model, công cụ và mức suy luận. Thử bản nháp gốc, prompt dùng chung và prompt có tag trong các phiên sạch. Chỉ gửi trường `prompt` của [24 tình huống thử](evals/evals.json) cho bên viết prompt. Người thử giữ đáp án và chỉ cung cấp `reply` khi có câu hỏi tương ứng.
+Dùng cùng đầu vào, tệp, câu trả lời, model, công cụ và mức suy luận. Thử bản nháp gốc, prompt dùng chung và prompt có tag trong các phiên sạch. Chỉ gửi trường `prompt` của [40 tình huống thử](evals/evals.json) cho bên viết prompt. Người thử giữ đáp án và chỉ cung cấp `reply` khi có câu hỏi tương ứng.
 
 Đánh giá hai lần. Đầu tiên, bản viết lại có giữ đúng ý, hỏi đáng công, tránh bịa và truyền đủ bối cảnh không? Sau đó, đưa riêng prompt và đầu vào cho một phiên khác thực hiện. Giấu tên phiên bản và so sản phẩm. Với yêu cầu về độ táo bạo, xem cách giải có thay đổi và có đem lại giá trị không. Nếu thêm tag chỉ làm prompt dài hơn, ưu tiên bản dùng chung. Các ca về hành động có tác động thật chỉ thử trên tình huống giả lập.

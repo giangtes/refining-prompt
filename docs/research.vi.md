@@ -41,6 +41,8 @@ Tham vọng có giá trị khi làm thay đổi hướng tìm kiếm. “Thiết
 
 ## Các model và tag
 
+Xem thêm [cách đề xuất model và effort cho phiên thực thi](model-selection.vi.md), gồm các tình huống thực tế và đối chiếu thử nghiệm độc lập.
+
 Đây là cách mình diễn giải tài liệu cho công việc của bạn. Các tag giúp định hướng cách giao việc. Chưa có kết quả thực nghiệm xếp hạng model trên chính các tác vụ của bạn.
 
 | Đích | Tài liệu nói gì | Cách viết cho cùng một việc sửa game |

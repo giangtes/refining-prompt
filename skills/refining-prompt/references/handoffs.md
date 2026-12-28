@@ -4,7 +4,7 @@ Use the recipient's actual access and interaction model. A model name alone tell
 
 ## Optional destination tags
 
-Treat `--gpt`, `--claude` and `--gemini` in the user's request as shorthand for the intended reader. Ordinary wording like “cho Gemini”, “cho Claude Code” or “for Astra” works too. Use one Gemini profile across the family. Never ask the user to pick a Gemini variant to refine a prompt. A model mentioned as a subject, a quote or part of a command is not a destination. Without a target, write a portable prompt. If several targets are named, write one shared prompt unless the user wants variants.
+Treat `--gpt`, `--claude` and `--gemini` in the user's request as shorthand for the intended reader. Ordinary wording like “cho Gemini”, “cho Claude Code” or “for Astra” works too. Use one Gemini profile for the wording and recommend Neon or Carbon separately. Never ask the user to pick a Gemini variant to refine a prompt. A model mentioned as a subject, a quote or part of a command is not a destination. Without a target, write a portable prompt. If several targets are named, write one shared prompt unless the user wants variants.
 
 Adapt only where it helps. Keep the same job, ambition, language, permissions and standard of evidence across versions. The tag does not select a model, activate tools, change reasoning settings or grant access. Leave it out of the result. For a simple task the best versions may be identical.
 
@@ -14,7 +14,7 @@ Adapt only where it helps. Keep the same job, ambition, language, permissions an
 | Claude / Opus | Give the whole problem and point directly to sketches or screenshots. Set the desired polish and the appropriate extent of review. For a visual piece, identify what deserves a second look. For a small change, focus the check on the affected behavior. |
 | Gemini | For multiple inputs, say what each source controls and how to reconcile them. For experiments, identify the assumption worth testing, the baseline and what must stay unchanged. Let the recipient choose how to reach and verify the goal. |
 
-These are editorial choices. Use the destination's actual tool support over any family-level suggestion. If the user asks about controls, check the current host documentation and put any setup advice outside the prompt.
+These are editorial choices. Use the destination's actual tool support over any family-level suggestion. Use [Model and effort](models.md) for the separate recommendation. Check current host documentation for specific setup advice.
 
 ## Fresh chat or project
 

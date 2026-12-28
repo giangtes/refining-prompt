@@ -1,6 +1,6 @@
 ---
 name: refining-prompt
-description: "Write or improve an AI prompt, including a follow-up for work in progress. Use for 'viết lại prompt', 'viết lời nhắn tiếp cho AI', 'refine my prompt' or 'brief a subagent'."
+description: "Write or improve an AI prompt, including a follow-up, and recommend a model and effort for running it. Use for 'viết lại prompt', 'viết lời nhắn tiếp cho AI', 'refine my prompt' or 'brief a subagent'."
 license: MIT
 ---
 
@@ -54,6 +54,8 @@ Read only what applies.
 
 ## Return
 
-Ask and wait only for a blocking decision when questions are welcome. Return one copyable fenced block unless asked otherwise. Keep good drafts nearly intact. Outside it, mention only essential setup, missing inputs or consequential assumptions.
+Ask and wait only for a blocking decision when questions are welcome. Once the prompt is ready, use [Model and effort](references/models.md) to recommend **one model and effort for doing the work**. Put them just above the prompt with one short reason in the user's language. Only add an alternative for a meaningful tradeoff. Skip advice for prompt-only output, raw generators or incompatible formats.
+
+Return the prompt in one copyable fenced block unless asked otherwise. Keep good drafts nearly intact. Keep your advice out of the block. Other notes should cover only essential setup, missing inputs or consequential assumptions.
 
 A fresh session needs enough context to start. For a follow-up in the same session, state just the change, what to preserve and what to recheck. Keep the goal unless replaced. Check for lost requirements, guesses presented as facts and ambitions turned into guarantees.
